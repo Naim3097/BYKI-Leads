@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next
+/.next/
+/out/
+/build
+
+# env
+.env
+.env.local
+.env*.local
+
+# firebase
+.firebase/
+*.log
+firebase-debug.log
+firestore-debug.log
+*-service-account.json
+
+# editor
+.vscode/
+.idea/
+.DS_Store
+
+# misc
+*.tsbuildinfo
+next-env.d.ts

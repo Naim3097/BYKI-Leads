@@ -1,0 +1,44 @@
+{
+  "name": "byki-leads",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "seed:owners": "tsx scripts/seed-owners.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "test:ingest": "tsx scripts/test-ingest.ts",
+    "rules:deploy": "firebase deploy --only firestore:rules",
+    "indexes:deploy": "firebase deploy --only firestore:indexes"
+  },
+  "dependencies": {
+    "firebase": "^12.11.0",
+    "firebase-admin": "^13.0.2",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "^9.39.4",
+    "@next/eslint-plugin-next": "^16.2.6",
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^15.3.3",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.59.3"
+  }
+}

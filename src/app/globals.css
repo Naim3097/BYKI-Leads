@@ -1,0 +1,264 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,600,500,400&display=swap');
+@import "tailwindcss";
+
+/* ─── BYKI Leads · Operator Console ────────────────────
+   Reference quality: Linear, Stripe, Notion.
+   Restrained, dense, hierarchical. No decorative noise.
+   ──────────────────────────────────────────────────── */
+
+@theme {
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Mono', Menlo, monospace;
+}
+
+:root {
+  /* Surfaces — warm neutral, not pure white */
+  --bg:           #fafafa;
+  --bg-raised:    #ffffff;
+  --bg-sidebar:   #f6f6f7;
+  --bg-subtle:    #f4f4f5;
+  --bg-inset:     #f8f8f9;
+  --bg-overlay:   rgba(15,15,17,0.55);
+
+  /* Text — refined zinc scale */
+  --fg:           #18181b;
+  --fg-strong:    #09090b;
+  --fg-muted:     #52525b;
+  --fg-dim:       #a1a1aa;
+  --fg-faint:     #d4d4d8;
+
+  /* Borders — barely-there */
+  --border:        #e4e4e7;
+  --border-strong: #d4d4d8;
+  --border-subtle: #ececef;
+
+  /* Brand — BYKI green, restrained for office use */
+  --accent:        #00a86b;
+  --accent-hover:  #008a58;
+  --accent-active: #00734a;
+  --accent-soft:   #ecfaf3;
+  --accent-ring:   rgba(0, 168, 107, 0.20);
+  --accent-text:   #036b48;
+
+  /* Semantic */
+  --danger:       #dc2626;  --danger-soft:  #fef2f2;  --danger-text:  #b91c1c;
+  --warning:      #d97706;  --warning-soft: #fffbeb;  --warning-text: #b45309;
+  --info:         #2563eb;  --info-soft:    #eff6ff;  --info-text:    #1d4ed8;
+  --success:      #059669;  --success-soft: #ecfdf5;  --success-text: #047857;
+  --purple:       #7c3aed;  --purple-soft:  #f5f3ff;  --purple-text:  #6d28d9;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 0 0 rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 8px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 12px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.04);
+
+  --header-h: 48px;
+  --sidebar-w: 232px;
+}
+
+* { border-color: var(--border); }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11", "tnum";
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em;  color: var(--fg-strong); }
+h2 { font-weight: 600; font-size: 15px; line-height: 1.4; letter-spacing: -0.005em; color: var(--fg-strong); }
+h3 { font-weight: 600; font-size: 13px; line-height: 1.4; color: var(--fg-strong); }
+h4 { font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--fg); }
+
+.text-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum", "zero";
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ─── Surfaces ────────────────────────────────────── */
+.surface       { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.surface-flat  { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-md); }
+
+/* Backward-compat shims so older markup still renders cleanly */
+.card  { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.glass { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.glass-hover:hover { background: var(--bg-subtle); }
+.bg-grid, .bg-green-gradient { background: transparent !important; }
+.card-green-hover { transition: background-color 100ms ease; }
+.card-green-hover:hover { background: var(--bg-subtle); }
+.section-pill { display: none; }
+
+/* ─── Buttons ─────────────────────────────────────── */
+.btn-primary, .btn-ghost, .btn-bare {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease, box-shadow 100ms ease;
+  white-space: nowrap;
+}
+.btn-primary:disabled, .btn-ghost:disabled, .btn-bare:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-primary:active:not(:disabled) { background: var(--accent-active); }
+
+.btn-ghost {
+  background: var(--bg-raised);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+.btn-bare {
+  background: transparent;
+  color: var(--fg-muted);
+  height: 28px;
+  padding: 0 8px;
+}
+.btn-bare:hover:not(:disabled) { background: var(--bg-subtle); color: var(--fg); }
+
+/* Size modifiers (compose with the above) */
+.btn-sm { height: 28px !important; font-size: 12px !important; padding: 0 10px !important; gap: 4px !important; }
+.btn-xs { height: 24px !important; font-size: 11px !important; padding: 0 8px !important; gap: 4px !important; border-radius: var(--radius-sm) !important; }
+
+/* ─── Inputs ──────────────────────────────────────── */
+.input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 100ms ease, box-shadow 100ms ease;
+}
+.input::placeholder { color: var(--fg-dim); }
+.input:hover:not(:disabled):not(:focus) { border-color: var(--border-strong); }
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.input:disabled { background: var(--bg-subtle); color: var(--fg-muted); cursor: not-allowed; }
+
+textarea.input { height: auto; padding: 8px 10px; line-height: 1.5; }
+
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%2371717a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 26px;
+  cursor: pointer;
+}
+
+.input-search {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Ccircle cx='6' cy='6' r='4.5' stroke='%2371717a' stroke-width='1.4'/%3E%3Cpath d='m9.5 9.5 3 3' stroke='%2371717a' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  padding-left: 30px;
+}
+
+/* ─── Tables ──────────────────────────────────────── */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.table thead th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+.table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--fg);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background-color 80ms ease; }
+.table tbody tr:hover { background: var(--bg-subtle); }
+.table tbody tr:last-child td { border-bottom: none; }
+.table-clickable tbody tr { cursor: pointer; }
+
+/* ─── Tags ────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--bg-subtle);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── Subtle animations ──────────────────────────── */
+@keyframes pulse-soft { 0%,100% { opacity: 1 } 50% { opacity: 0.5 } }
+.status-dot { animation: pulse-soft 2.5s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.18s ease-out; }
+
+/* ─── Focus visibility ───────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: var(--radius-xs); }
+
+::selection { background: var(--accent-ring); color: var(--fg-strong); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg-dim); background-clip: padding-box; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }

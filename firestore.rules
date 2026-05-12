@@ -1,0 +1,98 @@
+rules_version = '2';
+
+// ─── BYKI Leads — Firestore Security Rules ───────────────────────
+// Model:
+//   /staff/{uid}            → role: 'owner' | 'branch-user', branchId?: string
+//                             (owner sees all branches; branch-user scoped to one branchId)
+//   /leads/{leadId}         → branchId, status, ...
+//   /leads/{leadId}/notes/{noteId}
+//   /users/{uid}            → end-user profile (BYKI customers) — owned by that user
+//
+// Server (Admin SDK) bypasses these rules. Rules protect direct client access
+// from the dashboard SPA. The /api/leads ingest endpoint uses Admin SDK.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function staffDoc() {
+      return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data;
+    }
+
+    function isStaff() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+
+    function isOwner() {
+      return isStaff() && staffDoc().role == 'owner';
+    }
+
+    function staffBranchId() {
+      return staffDoc().branchId;
+    }
+
+    function staffSeesBranch(branchId) {
+      return isOwner() || staffBranchId() == branchId;
+    }
+
+    // ── Staff directory ───────────────────────────────────────────
+    match /staff/{uid} {
+      // Anyone signed-in staff can read their own doc + owners read all
+      allow read: if isSignedIn() && (request.auth.uid == uid || isOwner());
+      // Only owners can create/update/delete staff
+      allow create, update, delete: if isOwner();
+    }
+
+    // ── Leads ─────────────────────────────────────────────────────
+    match /leads/{leadId} {
+      // Reads: owner sees all, branch staff sees only their branch
+      allow read: if isStaff() && staffSeesBranch(resource.data.branchId);
+
+      // Direct client writes are NOT permitted; ingestion goes through
+      // the Admin-SDK API route. Status updates from the dashboard:
+      allow update: if isStaff()
+        && staffSeesBranch(resource.data.branchId)
+        // Forbid changing branchId or createdAt from the client
+        && request.resource.data.branchId == resource.data.branchId
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // No client creates / deletes
+      allow create, delete: if false;
+
+      // Notes subcollection
+      match /notes/{noteId} {
+        allow read: if isStaff()
+          && staffSeesBranch(get(/databases/$(database)/documents/leads/$(leadId)).data.branchId);
+        allow create: if isStaff()
+          && staffSeesBranch(get(/databases/$(database)/documents/leads/$(leadId)).data.branchId)
+          && request.resource.data.by == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      // Events subcollection (audit log) — read-only from clients;
+      // only the Admin SDK (server) writes via /api/leads/[id] PATCH.
+      match /events/{eventId} {
+        allow read: if isStaff()
+          && staffSeesBranch(get(/databases/$(database)/documents/leads/$(leadId)).data.branchId);
+        allow create, update, delete: if false;
+      }
+    }
+
+    // ── End-user (BYKI customer) profiles ────────────────────────
+    // The BYKI app reads/writes these directly using the customer's auth.
+    match /users/{uid} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid;
+      // Staff can read profiles for context on a lead they can already see.
+      allow read: if isStaff();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
